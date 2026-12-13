@@ -1,8 +1,9 @@
 // AddExpenseForm.jsx - form to add a bill. By default it is split among everyone.
 import { useState } from 'react';
 import { api } from '../api.js';
+import { CATEGORY_INFO } from '../config.js';
 
-const CATEGORIES = ['rent', 'electricity', 'mess', 'groceries', 'wifi', 'other'];
+const CATEGORIES = Object.keys(CATEGORY_INFO);
 
 export default function AddExpenseForm({ group, currentUserId, onAdded }) {
   const allIds = group.members.map((m) => m._id);
@@ -47,17 +48,31 @@ export default function AddExpenseForm({ group, currentUserId, onAdded }) {
   return (
     <form className="card" onSubmit={handleSubmit}>
       <h3>Add a bill</h3>
-      <input name="description" placeholder="e.g. December rent" value={form.description} onChange={handleChange} required />
+
+      <div className="cat-picker">
+        {CATEGORIES.map((c) => (
+          <button
+            type="button"
+            key={c}
+            className={`cat ${form.category === c ? 'on' : ''}`}
+            onClick={() => setForm({ ...form, category: c })}
+          >
+            <span>{CATEGORY_INFO[c].icon}</span>{c}
+          </button>
+        ))}
+      </div>
+
       <div className="row">
-        <input name="amount" type="number" min="1" step="0.01" placeholder="Amount (₹)" value={form.amount} onChange={handleChange} required />
-        <select name="category" value={form.category} onChange={handleChange}>
-          {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
+        <input name="description" placeholder="What was it? e.g. December rent" value={form.description} onChange={handleChange} required />
+        <div className="amount-box">
+          <span>₹</span>
+          <input name="amount" type="number" min="1" step="0.01" placeholder="0" value={form.amount} onChange={handleChange} required />
+        </div>
       </div>
       <div className="row">
         <label className="field">Paid by
           <select name="paidBy" value={form.paidBy} onChange={handleChange}>
-            {group.members.map((m) => <option key={m._id} value={m._id}>{m.name}</option>)}
+            {group.members.map((m) => <option key={m._id} value={m._id}>{m._id === currentUserId ? 'You' : m.name}</option>)}
           </select>
         </label>
         <label className="field">Date
@@ -65,19 +80,20 @@ export default function AddExpenseForm({ group, currentUserId, onAdded }) {
         </label>
       </div>
 
-      <p className="muted">Split equally among:</p>
+      <p className="label">Split equally among</p>
       <div className="chips">
         {group.members.map((m) => (
           <label key={m._id} className={`chip ${splitAmong.includes(m._id) ? 'on' : ''}`}>
             <input type="checkbox" checked={splitAmong.includes(m._id)} onChange={() => toggleMember(m._id)} />
-            {m.name}
+            {splitAmong.includes(m._id) ? '✓ ' : ''}{m.name}
           </label>
         ))}
       </div>
-      {perHead > 0 && <p className="muted">That is ₹{perHead.toFixed(2)} each.</p>}
 
       {error && <p className="error">{error}</p>}
-      <button className="btn">Add bill</button>
+      <button className="btn full">
+        Add bill{perHead > 0 ? ` · ₹${perHead.toFixed(2)} each` : ''}
+      </button>
     </form>
   );
 }

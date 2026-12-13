@@ -20,7 +20,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main className="container">
+      <main className={user ? 'container' : ''}>
         <Routes>
           <Route path="/login" element={user ? <Navigate to="/" /> : <AuthPage mode="login" />} />
           <Route path="/register" element={user ? <Navigate to="/" /> : <AuthPage mode="register" />} />
