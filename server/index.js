@@ -16,7 +16,7 @@ app.use(express.json());             // turns JSON request bodies into req.body
 
 // A simple "is the server alive?" route. Open http://localhost:5000 to check.
 app.get('/', (req, res) => {
-  res.json({ message: 'RoomSplit API is running' });
+  res.json({ message: 'SplitNest API is running' });
 });
 
 app.use('/api/auth', authRoutes);    // register, login, profile

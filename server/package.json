@@ -1,7 +1,7 @@
 {
-  "name": "roomsplit-server",
+  "name": "splitnest-server",
   "version": "1.0.0",
-  "description": "RoomSplit backend: split rent, electricity and mess bills among roommates",
+  "description": "SplitNest backend: split rent, electricity and mess bills among roommates",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {

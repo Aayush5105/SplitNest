@@ -1,5 +1,5 @@
 // config.js - app name and category info in ONE place, so renaming the app is a one-line change.
-export const APP_NAME = 'RoomSplit';
+export const APP_NAME = 'SplitNest';
 export const TAGLINE = 'Roommate bills, sorted.';
 
 // Emoji + colour for each bill category

@@ -1,4 +1,4 @@
-# RoomSplit 🏠
+# SplitNest 🏠
 
 Split rent, electricity, mess and grocery bills with your hostel or PG roommates, and see who owes whom.
 
